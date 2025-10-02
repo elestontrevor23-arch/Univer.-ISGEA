@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmes - ISGEA</title>
+    <!-- Importation de Font Awesome pour les icônes (comme WhatsApp) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ======================================================= */
+        /* 1. RÉINITIALISATION ET VARIABLES DE BASE (Copie de index.html) */
+        /* ======================================================= */
+
+        /* Importation d'une police Google (Roboto) pour un look moderne */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+        /* Variables de couleur (Palette simple et jolie) */
+        :root {
+            --primary-color: #1a4d8c; /* Bleu profond (Institutionnel/Classique) */
+            --secondary-color: #4a90e2; /* Bleu ciel doux (Accents, Boutons) */
+            --whatsapp-color: #25d366; /* Vert WhatsApp (inchangé pour la fonction) */
+            --text-color: #444; /* Texte gris foncé doux */
+            --light-bg: #ffffff; /* Fond clair pour les cartes */
+            --page-bg: #f7f7f7; /* Fond général de la page (Très léger gris) */
+            --border-color: #ddd; /* Bordure fine et discrète */
+        }
+
+        /* Réinitialisation de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            background-color: var(--page-bg);
+            color: var(--text-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        /* ======================================================= */
+        /* 2. EN-TÊTE ET NAVIGATION (Header) */
+        /* ======================================================= */
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Ombre plus subtile */
+            z-index: 10; 
+            position: sticky;
+            top: 0;
+        }
+
+        /* Style de l'image du logo */
+        .logo img {
+            height: 80px; 
+            width: auto; 
+            max-width: 220px; 
+            vertical-align: middle; 
+            /* Supprimer le 'content: url()' car la source est gérée par l'attribut HTML src */
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            color: white;
+            padding: 0.5rem 1rem;
+            display: block;
+            transition: background-color 0.3s;
+            font-weight: 400;
+        }
+
+        nav ul li a:hover,
+        nav ul li.current-page a { /* Style pour la page active */
+            background-color: rgba(255, 255, 255, 0.25); 
+            border-radius: 4px;
+        }
+
+        /* ======================================================= */
+        /* 3. SECTIONS GÉNÉRALES ET TYPOGRAPHIE */
+        /* ======================================================= */
+
+        main {
+            padding: 0;
+        }
+
+        section {
+            padding: 4rem 5%;
+            text-align: center;
+            background-color: var(--light-bg); /* Utiliser un fond clair ici */
+            position: relative; 
+        }
+        
+        /* Style spécifique pour la section d'adresse/contact si elle était présente */
+        .location-section {
+            padding: 2rem 5%;
+            background-color: var(--page-bg); 
+        }
+        
+        .address-text {
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        .phone-numbers {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background-color: var(--border-color); 
+            margin: 0 5%;
+        }
+
+        /* ======================================================= */
+        /* 4. BANNIÈRES HERO */
+        /* ======================================================= */
+
+        /* Bannière secondaire (programmes.html, contact.html) */
+        .secondary-hero {
+            background-color: var(--page-bg); /* Fond léger pour la page intérieure */
+            color: var(--primary-color);
+            padding: 4rem 5%;
+        }
+
+        .secondary-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .secondary-hero p {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+
+        /* ======================================================= */
+        /* 5. BOUTONS (Call To Action - CTA) */
+        /* ======================================================= */
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 25px; 
+            font-weight: 700;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button:hover {
+            background-color: #3b7ad6; 
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Bouton secondaire (pour les pages intérieures) */
+        .cta-button.secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+
+        .cta-button.secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* NOUVEAU: Style pour le bouton WhatsApp flottant */
+        .floating-whatsapp {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: var(--whatsapp-color);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .floating-whatsapp:hover {
+            background-color: #1ea953;
+            transform: scale(1.05);
+        }
+
+
+        /* ======================================================= */
+        /* 6. CARTES (Formations/Programmes) */
+        /* ======================================================= */
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap; 
+        }
+
+        .card {
+            background-color: var(--light-bg);
+            border: 1px solid var(--border-color); 
+            border-radius: 10px; 
+            padding: 25px;
+            width: 320px; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        /* Effet de survol stylisé */
+        .card:hover {
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1); 
+        }
+
+        /* Bordure colorée spécifique pour les cartes de programme au survol (Bleu subtil) */
+        .programme-card:hover {
+            border-color: var(--secondary-color); 
+        }
+
+        /* Style spécifique pour les cartes Programmes/Contact */
+        .programme-card {
+            min-height: 250px; /* Assurer une hauteur uniforme */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center; 
+            text-align: center;
+        }
+
+        .programme-card p {
+            flex-grow: 1; 
+            margin-bottom: 1rem;
+        }
+
+        /* Style pour les icônes (emojis) */
+        .programme-card h3 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        /* ======================================================= */
+        /* 7. PIED DE PAGE (Footer) */
+        /* ======================================================= */
+
+        footer {
+            background-color: #333; 
+            color: white;
+            text-align: center;
+            padding: 1.5rem 5%;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: #bbb; 
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color); 
+            text-decoration: none; 
+        }
+
+        /* ======================================================= */
+        /* 8. MEDIA QUERIES (Réactivité pour Mobiles) */
+        /* ======================================================= */
+
+        @media (max-width: 768px) {
+            
+            /* En-tête empilé */
+            header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            nav ul li {
+                width: 100%;
+            }
+            
+            nav ul li a {
+                padding: 0.8rem 1rem;
+            }
+
+            /* Ajustement des tailles de police */
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .secondary-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            /* Les cartes s'étendent en pleine largeur */
+            .cards-container {
+                gap: 20px;
+            }
+
+            .card {
+                width: 90%; 
+                max-width: 400px;
+            }
+
+            /* Ajustement de la position du bouton WhatsApp sur mobile */
+            .floating-whatsapp {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================= -->
+    <!-- EN-TÊTE ET NAVIGATION -->
+    <!-- ======================================================= -->
+    <header>
+        <div class="logo">
+            <!-- Mise à jour pour utiliser src="Logo.png" directement -->
+            <img src="Logo.png" alt="Logo ISGEA"> 
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li class="current-page"><a href="programmes.html">Programmes</a></li>
+                <li><a href="admission.html">Admission</a></li> <!-- Corrigé le lien vers admission.html -->
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <!-- ======================================================= -->
+        <!-- BANNIÈRE SECONDAIRE (HERO) -->
+        <!-- ======================================================= -->
+        <section class="secondary-hero">
+            <h1>Découvrez Nos Programmes Académiques</h1>
+            <p>L'ISGEA propose un large éventail de disciplines pour façonner votre avenir.</p>
+        </section>
+
+        <hr>
+
+        <!-- ======================================================= -->
+        <!-- SECTION DES DOMAINES D'ÉTUDES DÉTAILLÉS -->
+        <!-- ======================================================= -->
+        <section id="programmes-list">
+            <h2>Nos Domaines d'Études</h2>
+
+            <div class="cards-container detailed-cards">
+                
+                <!-- Programme 1 : Sciences de l'Éducation -->
+                <div class="card programme-card">
+                    <h3>Sciences de l'Éducation 🎓</h3>
+                    <p>Former les professionnels de l'enseignement et de la gestion éducative. Axes : didactique, psychopédagogie.</p>
+                    <a href="admission.html" class="cta-button secondary">Postuler</a>
+                </div>
+                
+                <!-- Programme 2 : Sciences Économiques -->
+                <div class="card programme-card">
+                    <h3>Sciences Économiques 📈</h3>
+                    <p>Analyse des marchés, politiques publiques et développement économique. Axes : microéconomie, macroéconomie.</p>
+                    <a href="admission.html" class="cta-button secondary">Postuler</a>
+                </div>
+                
+                <!-- Programme 3 : Sciences Juridiques -->
+                <div class="card programme-card">
+                    <h3>Sciences Juridiques ⚖️</h3>
+                    <p>Étude du droit civil, public, pénal et international. Préparation aux carrières de magistrat et d'avocat.</p>
+                    <a href="admission.html" class="cta-button secondary">Postuler</a>
+                </div>
+
+                <!-- Programme 4 : Sciences Politiques, Diplomatiques et Relations Internationales -->
+                <div class="card programme-card">
+                    <h3>Sciences Politiques, Diplomatiques et Relations Internationales 🌍</h3>
+                    <p>Comprendre les systèmes politiques, la géopolitique et la diplomatie moderne. Préparation aux carrières internationales.</p>
+                    <a href="admission.html" class="cta-button secondary">Postuler</a>
+                </div>
+                
+                <!-- Programme 5 : Sciences Administratives et Gestion -->
+                <div class="card programme-card">
+                    <h3>Sciences Administratives et Gestion 💼</h3>
+                    <p>Acquérir les compétences en management, finance, marketing et administration publique.</p>
+                    <a href="admission.html" class="cta-button secondary">Postuler</a>
+                </div>
+                
+                <!-- Programme 6 : Théologie -->
+                <div class="card programme-card">
+                    <h3>Théologie 🙏</h3>
+                    <p>Étude approfondie des textes sacrés, de l'histoire des religions et de la philosophie éthique et morale.</p>
+                    <a href="admission.html" class="cta-button secondary">Postuler</a>
+                </div>
+
+                <!-- Programme 7 : Sciences Agronomiques -->
+                <div class="card programme-card">
+                    <h3>Sciences Agronomiques 🌾</h3>
+                    <p>Formation en agriculture durable, amélioration des cultures et gestion des ressources naturelles.</p>
+                    <a href="admission.html" class="cta-button secondary">Postuler</a>
+                </div>
+
+                <!-- Programme 8 : Communication Sociale -->
+                <div class="card programme-card">
+                    <h3>Communication Sociale 📣</h3>
+                    <p>Maîtrise des médias, des relations publiques et de la communication digitale. Axe : journalisme, publicité.</p>
+                    <a href="admission.html" class="cta-button secondary">Postuler</a>
+                </div>
+                
+            </div>
+            
+            <p style="margin-top: 3rem; font-size: 1.1rem; color: var(--primary-color);">
+                Pour des informations détaillées sur les cursus, les frais de scolarité et les conditions d'admission, veuillez consulter la page d'admission ou nous contacter directement.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- PIED DE PAGE (Footer) -->
+    <!-- ======================================================= -->
+    <footer>
+        <div class="footer-links">
+            <a href="mentions.html">Mentions Légales</a>
+            <a href="faq.html">FAQ</a>
+            <a href="carriere.html">Carrières</a>
+        </div>
+        <p>&copy; 2024 ISGEA. Tous droits réservés.</p>
+        <p>Le Recteur: Dr Charles Yvon CASTILLON</p>
+    </footer>
+
+    <!-- BOUTON WHATSAPP FLOTTANT (Réutilisation du même numéro) -->
+    <a href="https://wa.me/50937312859" class="floating-whatsapp" target="_blank" aria-label="Contacter ISGEA sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>

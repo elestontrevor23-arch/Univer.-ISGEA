@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - ISGEA</title>
+    <!-- Importation de Font Awesome pour les icônes (comme WhatsApp, Téléphone, Email) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ======================================================= */
+        /* 1. RÉINITIALISATION ET VARIABLES DE BASE */
+        /* ======================================================= */
+
+        /* Importation d'une police Google (Roboto) pour un look moderne */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+        /* Variables de couleur (Palette simple et jolie) */
+        :root {
+            --primary-color: #1a4d8c; /* Bleu profond (Institutionnel/Classique) */
+            --secondary-color: #4a90e2; /* Bleu ciel doux (Accents, Boutons) */
+            --whatsapp-color: #25d366; /* Vert WhatsApp */
+            --text-color: #444; /* Texte gris foncé doux */
+            --light-bg: #ffffff; /* Fond clair pour les cartes */
+            --page-bg: #f7f7f7; /* Fond général de la page (Très léger gris) */
+            --border-color: #ddd; /* Bordure fine et discrète */
+        }
+
+        /* Réinitialisation de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            background-color: var(--page-bg);
+            color: var(--text-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        /* ======================================================= */
+        /* 2. EN-TÊTE ET NAVIGATION (Header) */
+        /* ======================================================= */
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Ombre plus subtile */
+            z-index: 10; 
+            position: sticky;
+            top: 0;
+        }
+
+        /* Style de l'image du logo */
+        .logo img {
+            height: 80px; 
+            width: auto; 
+            max-width: 220px; 
+            vertical-align: middle; 
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            color: white;
+            padding: 0.5rem 1rem;
+            display: block;
+            transition: background-color 0.3s;
+            font-weight: 400;
+        }
+
+        nav ul li a:hover,
+        nav ul li.current-page a { /* Style pour la page active */
+            background-color: rgba(255, 255, 255, 0.25); 
+            border-radius: 4px;
+        }
+
+        /* ======================================================= */
+        /* 3. SECTIONS GÉNÉRALES ET TYPOGRAPHIE */
+        /* ======================================================= */
+
+        main {
+            padding: 0;
+        }
+
+        section {
+            padding: 4rem 5%;
+            text-align: center;
+            background-color: var(--light-bg); /* Utiliser un fond clair ici */
+            position: relative; 
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background-color: var(--border-color); 
+            margin: 0 5%;
+        }
+
+        /* ======================================================= */
+        /* 4. BANNIÈRES HERO */
+        /* ======================================================= */
+
+        /* Bannière secondaire (programmes.html, contact.html) */
+        .secondary-hero {
+            background-color: var(--page-bg); /* Fond léger pour la page intérieure */
+            color: var(--primary-color);
+            padding: 4rem 5%;
+        }
+
+        .secondary-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .secondary-hero p {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+
+        /* ======================================================= */
+        /* 5. BOUTONS (Call To Action - CTA) */
+        /* ======================================================= */
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 25px; 
+            font-weight: 700;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #3b7ad6; 
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Bouton WhatsApp spécifique */
+        .cta-button.whatsapp-button {
+            background-color: var(--whatsapp-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .cta-button.whatsapp-button:hover {
+            background-color: #1ea953;
+        }
+
+        /* NOUVEAU: Style pour le bouton WhatsApp flottant */
+        .floating-whatsapp {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: var(--whatsapp-color);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .floating-whatsapp:hover {
+            background-color: #1ea953;
+            transform: scale(1.05);
+        }
+
+
+        /* ======================================================= */
+        /* 6. CARTES (Contact Options) */
+        /* ======================================================= */
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap; 
+        }
+
+        .card {
+            background-color: var(--light-bg);
+            border: 1px solid var(--border-color); 
+            border-radius: 10px; 
+            padding: 25px;
+            width: 380px; /* Légèrement plus large pour les cartes de contact */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        /* Effet de survol stylisé */
+        .card:hover {
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1); 
+        }
+
+        .contact-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 250px;
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+
+        /* ======================================================= */
+        /* 7. FORMULAIRE DE CONTACT (Email) */
+        /* ======================================================= */
+        
+        #contact-form {
+            background-color: var(--page-bg); /* Section légèrement grise pour le contraste */
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+            padding: 30px;
+            background-color: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-container label {
+            display: block;
+            font-weight: 700;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .form-container input[type="text"],
+        .form-container input[type="email"],
+        .form-container textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-container input:focus,
+        .form-container textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+        
+        .form-container textarea {
+            resize: vertical;
+        }
+        
+        .form-container button[type="submit"] {
+            width: 100%;
+            margin-top: 30px;
+            font-size: 1.1rem;
+        }
+
+
+        /* ======================================================= */
+        /* 8. PIED DE PAGE (Footer) */
+        /* ======================================================= */
+
+        footer {
+            background-color: #333; 
+            color: white;
+            text-align: center;
+            padding: 1.5rem 5%;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: #bbb; 
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color); 
+            text-decoration: none; 
+        }
+
+        /* ======================================================= */
+        /* 9. MEDIA QUERIES (Réactivité pour Mobiles) */
+        /* ======================================================= */
+
+        @media (max-width: 768px) {
+            
+            /* En-tête empilé */
+            header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            nav ul li {
+                width: 100%;
+            }
+            
+            nav ul li a {
+                padding: 0.8rem 1rem;
+            }
+
+            /* Ajustement des tailles de police */
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .secondary-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            /* Les cartes s'étendent en pleine largeur */
+            .cards-container {
+                gap: 20px;
+            }
+
+            .card, .form-container {
+                width: 90%; 
+                max-width: 400px;
+            }
+            
+            /* Ajustement de la position du bouton WhatsApp sur mobile */
+            .floating-whatsapp {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================= -->
+    <!-- EN-TÊTE ET NAVIGATION -->
+    <!-- ======================================================= -->
+    <header>
+        <div class="logo">
+            <img src="Logo.png" alt="Logo ISGEA">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="programmes.html">Programmes</a></li>
+                <li><a href="admission.html">Admission</a></li> 
+                <li class="current-page"><a href="contact.html">Contact</a></li> <!-- Page active -->
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ======================================================= -->
+        <!-- BANNIÈRE SECONDAIRE (HERO) -->
+        <!-- ======================================================= -->
+        <section class="secondary-hero">
+            <h1>Nous Contacter</h1>
+            <p>Choisissez l'option qui vous convient le mieux pour discuter avec l'équipe de l'ISGEA.</p>
+        </section>
+
+        <hr>
+
+        <!-- ======================================================= -->
+        <!-- SECTION OPTIONS DE CONTACT DIRECT (WHATSAPP) -->
+        <!-- ======================================================= -->
+        <section id="contact-options">
+            <h2>Options de Contact Direct</h2>
+            
+            <div class="cards-container detailed-cards">
+                
+                <div class="card contact-card">
+                    <h3>Service d'Information <i class="fas fa-info-circle"></i></h3>
+                    <p>Posez vos questions générales et sur les admissions. Cliquez pour démarrer la discussion instantanée.</p>
+                    <a 
+                        href="https://wa.me/50937312859" 
+                        target="_blank" 
+                        class="cta-button whatsapp-button">
+                        <i class="fab fa-whatsapp"></i> WhatsApp : +509 3731-2859
+                    </a>
+                </div>
+                
+                <div class="card contact-card">
+                    <h3>Secrétariat Académique <i class="fas fa-graduation-cap"></i></h3>
+                    <p>Pour les questions concernant les programmes et le calendrier académique. Cliquez pour démarrer la discussion.</p>
+                    <a 
+                        href="https://wa.me/50943630341" 
+                        target="_blank" 
+                        class="cta-button whatsapp-button">
+                        <i class="fab fa-whatsapp"></i> WhatsApp : +509 4363-0341
+                    </a>
+                </div>
+
+            </div>
+        </section>
+        
+        <hr>
+
+        <!-- ======================================================= -->
+        <!-- SECTION FORMULAIRE DE CONTACT (EMAIL) -->
+        <!-- ======================================================= -->
+        <section id="contact-form">
+            <h2>Envoyez-nous un Message (Email)</h2>
+            <p>Utilisez le formulaire ci-dessous. Votre message sera envoyé à **Universiteisgea@yahoo.com**.</p>
+            
+            <!-- Le formulaire utilise 'mailto' pour envoyer l'email directement via le client de messagerie de l'utilisateur -->
+            <form action="mailto:Universiteisgea@yahoo.com" method="post" enctype="text/plain" class="form-container">
+                
+                <label for="nom">Nom Complet :</label>
+                <input type="text" id="nom" name="Nom" placeholder="Votre nom et prénom" required>
+
+                <label for="email">Votre Email :</label>
+                <input type="email" id="email" name="Email_de_reponse" placeholder="adresse@exemple.com" required>
+
+                <label for="sujet">Sujet :</label>
+                <input type="text" id="sujet" name="Sujet" placeholder="Ex: Question sur l'admission" required>
+
+                <label for="message">Votre Question/Message :</label>
+                <textarea id="message" name="Message" rows="6" placeholder="Écrivez votre message ici..." required></textarea>
+
+                <button type="submit" class="cta-button">Envoyer le Message <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- PIED DE PAGE (Footer) -->
+    <!-- ======================================================= -->
+    <footer>
+        <div class="footer-links">
+            <a href="mentions.html">Mentions Légales</a>
+            <a href="faq.html">FAQ</a>
+            <a href="carriere.html">Carrières</a>
+        </div>
+        <p>&copy; 2025 ISGEA. Tous droits réservés.</p>
+        <p>Le Recteur: Dr Charles Yvon CASTILLON</p>
+    </footer>
+
+    <!-- BOUTON WHATSAPP FLOTTANT -->
+    <a href="https://wa.me/50937312859" class="floating-whatsapp" target="_blank" aria-label="Contacter ISGEA sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
